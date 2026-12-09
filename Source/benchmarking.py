@@ -1,4 +1,4 @@
-from decorator import timer
+from Source.decorator import timer
 
 @timer
 def calculate_total_expenses():

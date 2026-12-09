@@ -1,4 +1,4 @@
-from decorator import validate_amount
+from Source.decorator import validate_amount
 from datetime import date
 
 
