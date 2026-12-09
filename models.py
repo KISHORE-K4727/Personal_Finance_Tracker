@@ -1,4 +1,4 @@
-
+from decorator import validate_amount
 from datetime import date
 
 
@@ -43,7 +43,7 @@ class Transaction:
         "description",
         "date"
     )
-
+    @validate_amount
     def __init__(self, amount, category, transaction_type,
                  description, transaction_date):
         """Initialize a transaction after validating its details."""

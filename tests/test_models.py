@@ -2,7 +2,7 @@
 from datetime import date
 import pytest
 
-from Src.models import Category, Transaction, Budget
+from models import Category, Transaction, Budget
 
 
 # TEST 1: Category creation
