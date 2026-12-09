@@ -1,7 +1,7 @@
 from datetime import date
 import pytest
 
-from models import Category, Transaction
+from Source.models import Category, Transaction
 
 
 def create_transaction(amount):
