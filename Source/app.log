@@ -1,0 +1,50 @@
+2026-12-10 18:07:18,643 - finance_tracker - INFO - Finance Tracker started
+2026-12-10 18:07:18,644 - finance_tracker - INFO - Transaction created successfully: Amount=500, Type=Expense, Category=Food
+2026-12-10 18:07:18,644 - finance_tracker - INFO - Finance Tracker execution completed
+2026-12-10 18:08:12,418 - finance_tracker - INFO - Finance Tracker started
+2026-12-10 18:08:12,418 - finance_tracker - ERROR - Failed to create transaction: Amount=-500
+Traceback (most recent call last):
+  File "C:\Users\Dell\Desktop\Personal_Finance_Tracker\Source\main.py", line 64, in create_transaction
+    transaction = Transaction(
+  File "C:\Users\Dell\Desktop\Personal_Finance_Tracker\Source\decorators.py", line 22, in wrapper
+    raise InvalidAmountError("Amount must be greater than zero")
+exceptions.InvalidAmountError: Amount must be greater than zero
+2026-12-10 18:08:12,423 - finance_tracker - INFO - Finance Tracker execution completed
+2026-12-10 18:08:58,760 - finance_tracker - INFO - Finance Tracker started
+2026-12-10 18:08:58,761 - finance_tracker - ERROR - Failed to create transaction: Amount=500
+Traceback (most recent call last):
+  File "C:\Users\Dell\Desktop\Personal_Finance_Tracker\Source\main.py", line 64, in create_transaction
+    transaction = Transaction(
+  File "C:\Users\Dell\Desktop\Personal_Finance_Tracker\Source\decorators.py", line 24, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\Dell\Desktop\Personal_Finance_Tracker\Source\models.py", line 68, in __init__
+    raise TransactionError("Invalid transaction type")
+exceptions.TransactionError: Invalid transaction type
+2026-12-10 18:08:58,766 - finance_tracker - INFO - Finance Tracker execution completed
+2026-12-10 18:09:16,281 - finance_tracker - INFO - Finance Tracker started
+2026-12-10 18:09:16,281 - finance_tracker - ERROR - Failed to create transaction: Amount=500
+Traceback (most recent call last):
+  File "C:\Users\Dell\Desktop\Personal_Finance_Tracker\Source\main.py", line 64, in create_transaction
+    transaction = Transaction(
+  File "C:\Users\Dell\Desktop\Personal_Finance_Tracker\Source\decorators.py", line 24, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\Dell\Desktop\Personal_Finance_Tracker\Source\models.py", line 68, in __init__
+    raise TransactionError("Invalid transaction type")
+exceptions.TransactionError: Invalid transaction type
+2026-12-10 18:09:16,293 - finance_tracker - INFO - Finance Tracker execution completed
+2026-12-10 18:13:16,471 - finance_tracker - INFO - Finance Tracker started
+2026-12-10 18:13:16,472 - finance_tracker - INFO - Transaction created successfully: Amount=500, Type=Expense, Category=Food
+2026-12-10 18:13:16,472 - finance_tracker - INFO - Finance Tracker execution completed
+2026-12-10 18:13:16,473 - finance_tracker - WARNING - Budget approaching limit: Spent=8500, Budget=10000
+2026-12-10 18:13:43,633 - finance_tracker - INFO - Finance Tracker started
+2026-12-10 18:13:43,635 - finance_tracker - INFO - Transaction created successfully: Amount=500, Type=Expense, Category=Food
+2026-12-10 18:13:43,635 - finance_tracker - INFO - Finance Tracker execution completed
+2026-12-10 18:13:43,635 - finance_tracker - WARNING - Budget limit reached or exceeded: Spent=85000, Budget=10000
+2026-12-10 18:14:11,583 - finance_tracker - INFO - Finance Tracker started
+2026-12-10 18:14:11,583 - finance_tracker - INFO - Transaction created successfully: Amount=500, Type=Expense, Category=Food
+2026-12-10 18:14:11,583 - finance_tracker - INFO - Finance Tracker execution completed
+2026-12-10 18:14:11,583 - finance_tracker - INFO - Budget is healthy: Spent=800, Budget=10000
+2026-12-10 18:17:11,192 - finance_tracker - INFO - Finance Tracker started
+2026-12-10 18:17:11,193 - finance_tracker - INFO - Transaction created successfully: Amount=500, Type=Expense, Category=Food
+2026-12-10 18:17:11,193 - finance_tracker - INFO - Finance Tracker execution completed
+2026-12-10 18:17:11,193 - finance_tracker - INFO - Budget is healthy: Spent=800, Budget=10000

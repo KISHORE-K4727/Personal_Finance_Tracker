@@ -1,6 +1,7 @@
 from datetime import date
-from Source.models import Category, Transaction
-from Source.exceptions import (
+from models import Category, Transaction
+from transaction_manager import TransactionManager
+from exceptions import (
     TransactionError,
     InvalidAmountError,
     InvalidCategoryError,
@@ -10,9 +11,10 @@ from Source.exceptions import (
 food = Category.create_food_category()
 
 try:
-    # Attempt to create a transaction (change -250 to 250 to test success)
+    
+ with TransactionManager():
     t = Transaction(
-        amount=-250,
+        amount=250,
         category=food,
         transaction_type="Expense",
         description="Lunch",
@@ -33,3 +35,106 @@ except InvalidDateError as e:
 # Base parent error goes LAST as a catch-all safety net
 except TransactionError as e:
     print(f"Transaction Failed: {e}")
+
+"""Suppress FileNotFoundError for backup file reading"""
+from contextlib import suppress
+
+with suppress(FileNotFoundError):
+    with open("cleaned_sales_dat.csv", "r") as file:
+        print(file.read())
+        
+from transaction_context import transaction_context
+
+with transaction_context():
+    print("Adding transaction to Finance Tracker")
+
+    
+
+
+
+from exceptions import TransactionError
+from logger_config import setup_logging
+
+
+logger = setup_logging()
+"""budget checking"""
+def check_budget(total_expenses, budget_limit):
+
+    if total_expenses >= budget_limit:
+        logger.warning(
+            "Budget limit reached or exceeded: Spent=%s, Budget=%s",
+            total_expenses,
+            budget_limit
+        )
+
+    elif total_expenses >= budget_limit * 0.8:
+        logger.warning(
+            "Budget approaching limit: Spent=%s, Budget=%s",
+            total_expenses,
+            budget_limit
+        )
+
+    else:
+        logger.info(
+            "Budget is healthy: Spent=%s, Budget=%s",
+            total_expenses,
+            budget_limit
+        )
+
+def create_transaction(amount, category, transaction_type, description):
+
+    try:
+
+        transaction = Transaction(
+            amount,
+            category,
+            transaction_type,
+            description,
+            date.today()
+        )
+
+        logger.info(
+            "Transaction created successfully: Amount=%s, Type=%s, Category=%s",
+            amount,
+            transaction_type,
+            category.name
+        )
+
+        return transaction
+
+    except TransactionError:
+
+        logger.exception(
+            "Failed to create transaction: Amount=%s",
+            amount
+        )
+
+        return None
+
+
+def main():
+
+    logger.info("Finance Tracker started")
+
+    category = Category(
+        "Food",
+        "Expense",
+        "Food expenses"
+    )
+
+    transaction = create_transaction(
+        500,
+        category,
+        "Expense",
+        "Lunch"
+    )
+
+    if transaction:
+        print("Transaction created:", transaction)
+
+    logger.info("Finance Tracker execution completed")
+
+
+if __name__ == "__main__":
+    main()
+check_budget(800, 10000)

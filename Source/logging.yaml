@@ -1,0 +1,25 @@
+version: 1
+
+disable_existing_loggers: false
+
+formatters:
+  standard:
+    format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+handlers:
+  file:
+    class: logging.FileHandler
+    filename: app.log
+    level: DEBUG
+    formatter: standard
+    encoding: utf-8
+
+loggers:
+  finance_tracker:
+    level: DEBUG
+    handlers: [file]
+    propagate: false
+
+root:
+  level: WARNING
+  handlers: [file]

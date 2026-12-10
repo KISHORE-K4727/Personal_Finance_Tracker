@@ -3,6 +3,8 @@ from functools import wraps
 from inspect import signature
 import time
 
+from exceptions import InvalidAmountError
+
 
 # Decorator 1: Validate transaction amount
 def validate_amount(func):
@@ -14,10 +16,10 @@ def validate_amount(func):
         amount = bound.arguments.get("amount")
 
         if isinstance(amount, bool) or not isinstance(amount, (int, float)):
-            raise ValueError("Amount must be a number")
+            raise InvalidAmountError("Amount must be a number")
 
         if amount <= 0:
-            raise ValueError("Amount must be greater than zero")
+            raise InvalidAmountError("Amount must be greater than zero")
 
         return func(*args, **kwargs)
 

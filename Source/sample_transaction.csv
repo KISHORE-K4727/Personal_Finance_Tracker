@@ -1,0 +1,11 @@
+amount,category,transaction_type,description,date
+500,Food,Expense,Lunch,2026-12-01
+1200,Transport,Expense,Bus pass,2026-12-02
+3000,Salary,Income,Monthly salary,2026-12-03
+800,Shopping,Expense,Clothes,2026-12-04
+250,Food,Expense,Snacks,2026-12-05
+1500,Electricity,Expense,Electricity bill,2026-12-06
+5000,Freelancing,Income,Freelance payment,2026-12-07
+700,Entertainment,Expense,Movie ticket,2026-12-08
+2000,Rent,Expense,Room rent,2026-12-09
+400,Food,Expense,Dinner,2026-12-10

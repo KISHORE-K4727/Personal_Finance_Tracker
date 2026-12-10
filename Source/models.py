@@ -1,6 +1,6 @@
-from Source.decorator import validate_amount
+from decorators import validate_amount
 from datetime import date
-from Source.exceptions import (
+from exceptions import (
     TransactionError,
     InvalidAmountError,
     InvalidCategoryError,
@@ -85,8 +85,7 @@ class Transaction:
     def __str__(self):
         """Return a readable description of the transaction."""
         return (
-            f"{self.transaction_type}: "
-            f"Rs.{self.amount} - {self.category.name}"
+            f"{self.transaction_type}: Rs.{self.amount} - {self.category.name}: {self.description} on {self.date}"
         )
 
     def __eq__(self, other):
