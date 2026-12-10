@@ -1,6 +1,12 @@
 from Source.decorator import validate_amount
 from datetime import date
-
+from Source.exceptions import (
+    TransactionError,
+    InvalidAmountError,
+    InvalidCategoryError,
+    InvalidDateError,
+    TransactionNotFoundError
+)
 
 class Category:
     """Represents an income or expense category."""
@@ -43,31 +49,32 @@ class Transaction:
         "description",
         "date"
     )
+    
     @validate_amount
     def __init__(self, amount, category, transaction_type,
                  description, transaction_date):
         """Initialize a transaction after validating its details."""
 
         if isinstance(amount, bool) or not isinstance(amount, (int, float)):
-            raise ValueError("Amount must be a number")
+            raise InvalidAmountError("Amount must be a number")
 
         if amount <= 0:
-            raise ValueError("Amount must be greater than zero")
+            raise InvalidAmountError("Amount must be greater than zero")
 
         if not isinstance(category, Category):
-            raise ValueError("Category must be a Category object")
+            raise InvalidCategoryError("Category must be a Category object")
 
         if transaction_type not in ("Income", "Expense"):
-            raise ValueError("Invalid transaction type")
+            raise TransactionError("Invalid transaction type")
 
         if category.category_type != transaction_type:
-            raise ValueError("Transaction type must match category type")
+            raise InvalidCategoryError("Transaction type must match category type")
 
         if not isinstance(description, str):
-            raise ValueError("Description must be a string")
+            raise TransactionError("Description must be a string")
 
         if not isinstance(transaction_date, date):
-            raise ValueError("Transaction date must be a date object")
+            raise InvalidDateError("Transaction date must be a date object")
 
         self.amount = amount
         self.category = category
