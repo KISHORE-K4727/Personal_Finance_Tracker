@@ -22,7 +22,7 @@ try:
     )
     print("Transaction saved:", t)
 
-# Specific child errors go FIRST
+ """ Specific child errors go FIRST"""
 except InvalidAmountError as e:
     print(f"Amount Error: {e}")
 
@@ -32,11 +32,11 @@ except InvalidCategoryError as e:
 except InvalidDateError as e:
     print(f"Date Error: {e}")
 
-# Base parent error goes LAST as a catch-all safety net
+    """Base parent error goes LAST as a catch-all safety net"""
 except TransactionError as e:
     print(f"Transaction Failed: {e}")
 
-"""Suppress FileNotFoundError for backup file reading"""
+    """Suppress FileNotFoundError for backup file reading"""
 from contextlib import suppress
 
 with suppress(FileNotFoundError):
@@ -134,7 +134,31 @@ def main():
 
     logger.info("Finance Tracker execution completed")
 
+check_budget(800, 10000)
+
+
+
+from pathlib import Path
+from io_manager import import_csv, export_json
+
+def main():
+    base_dir = Path(__file__).parent
+    csv_file = base_dir / "test_transactions.csv"
+    json_file = base_dir / "transactions_export.json"
+
+    # 1. Read from CSV into Python Transaction objects
+    print("Importing transactions from CSV...\n")
+    transactions = import_csv(csv_file)
+    print(f"\nImported {len(transactions)} valid transactions.")
+
+    # 2. Write Python Transaction objects out to JSON
+    export_json(transactions, json_file)
+    print(f"Exported valid transactions to {json_file.name}")
+
+    # 3. Print a quick check of the first and last imported objects
+    if transactions:
+        print("\nFirst transaction:", transactions[0])
+        print("Last transaction: ", transactions[-1])
 
 if __name__ == "__main__":
     main()
-check_budget(800, 10000)

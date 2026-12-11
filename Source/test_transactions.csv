@@ -1,0 +1,51 @@
+amount,category,transaction_type,description,date
+250.0,Food,Expense,South Indian breakfast,2026-11-01
+55000.0,Salary,Income,Monthly salary credit,2026-11-01
+1200.0,Transport,Expense,Metro smart card recharge,2026-11-02
+3400.5,Groceries,Expense,Supermarket weekly staples,2026-11-03
+180.0,Food,Expense,Filter coffee and snacks,2026-11-03
+-450.0,Food,Expense,Malformed: negative amount,2026-11-04
+15000.0,Rent,Expense,Monthly apartment rent,2026-11-05
+850.0,Utilities,Expense,Broadband internet bill,2026-11-06
+420.0,Food,Expense,Team lunch,2026-11-07
+2500.0,Freelance,Income,Logo design payout,2026-11-08
+abc,Shopping,Expense,Malformed: non-numeric amount,2026-11-08
+650.0,Entertainment,Expense,Weekend movie tickets,2026-11-09
+1450.0,Utilities,Expense,Electricity bill payment,2026-11-10
+310.0,Transport,Expense,Auto rickshaw commute,2026-11-10
+980.0,Healthcare,Expense,Pharmacy medicines,2026-11-11
+0.0,Food,Expense,Malformed: zero amount,2026-11-12
+2150.0,Shopping,Expense,Running shoes,2026-11-12
+540.0,Food,Expense,Dinner order,2026-11-13
+1100.0,Groceries,Expense,Fresh fruits and vegetables,2026-11-14
+499.0,Subscriptions,Expense,Music streaming annual plan,2026-11-15
+750.0,,Expense,Malformed: missing category,2026-11-15
+3200.0,Travel,Expense,Train ticket booking,2026-11-16
+195.0,Food,Expense,Bakery items,2026-11-17
+4500.0,Dividends,Income,Quarterly stock dividend,2026-11-18
+620.0,Transport,Expense,Petrol refill,2026-11-18
+1800.0,Education,Expense,Python programming book,2026-11-19
+390.0,Food,Expnse,Malformed: invalid transaction_type,2026-11-20
+890.0,Groceries,Expense,Dairy and pantry restock,2026-11-20
+1500.0,Fitness,Expense,Monthly gym membership,2026-11-21
+275.0,Food,Expense,Lunch combo,2026-11-22
+5200.0,Shopping,Expense,Winter jacket,2026-11-23
+,Transport,Expense,Malformed: empty amount,2026-11-23
+640.0,Utilities,Expense,Mobile postpaid bill,2026-11-24
+8000.0,Freelance,Income,Web app consulting milestone,2026-11-25
+450.0,Food,Expense,Cafe brunch,2026-11-26
+1350.0,Healthcare,Expense,Dental checkup,2026-11-27
+920.0,Entertainment,Expense,Concert entry pass,2026-11-28
+340.0,Transport,Expense,Airport cab drop,2026-11-29
+2300.0,Groceries,Expense,Monthly bulk provisions,2026-11-30
+55000.0,Salary,Income,December salary credit,2026-12-01
+15000.0,Rent,Expense,December apartment rent,2026-12-01
+510.0,Food,Expense,Biryani takeout,2026-12-02
+780.0,Utilities,Expense,Cooking gas cylinder refill,2026-12-03
+1250.0,Gifts,Expense,Birthday gift for friend,2026-12-04
+290.0,Food,Expense,Evening snacks and juice,2026-12-05
+3500.0,Bonus,Income,Year-end performance bonus,2026-12-06
+670.0,Transport,Expense,Highway toll and fuel,2026-12-07
+1120.0,Shopping,Expense,Desk organizer and lamp,2026-12-08
+430.0,Food,Expense,Pizza night,2026-12-09
+950.0,Groceries,Expense,Organic vegetables and oil,2026-12-10

@@ -1,0 +1,310 @@
+[
+    {
+        "amount": 250.0,
+        "category": "Food",
+        "transaction_type": "Expense",
+        "description": "South Indian breakfast",
+        "date": "2026-12-11T17:25:06.217104"
+    },
+    {
+        "amount": 55000.0,
+        "category": "Salary",
+        "transaction_type": "Income",
+        "description": "Monthly salary credit",
+        "date": "2026-12-11T17:25:06.219718"
+    },
+    {
+        "amount": 1200.0,
+        "category": "Transport",
+        "transaction_type": "Expense",
+        "description": "Metro smart card recharge",
+        "date": "2026-12-11T17:25:06.229750"
+    },
+    {
+        "amount": 3400.5,
+        "category": "Groceries",
+        "transaction_type": "Expense",
+        "description": "Supermarket weekly staples",
+        "date": "2026-12-11T17:25:06.236786"
+    },
+    {
+        "amount": 180.0,
+        "category": "Food",
+        "transaction_type": "Expense",
+        "description": "Filter coffee and snacks",
+        "date": "2026-12-11T17:25:06.244764"
+    },
+    {
+        "amount": 15000.0,
+        "category": "Rent",
+        "transaction_type": "Expense",
+        "description": "Monthly apartment rent",
+        "date": "2026-12-11T17:25:06.262025"
+    },
+    {
+        "amount": 850.0,
+        "category": "Utilities",
+        "transaction_type": "Expense",
+        "description": "Broadband internet bill",
+        "date": "2026-12-11T17:25:06.268040"
+    },
+    {
+        "amount": 420.0,
+        "category": "Food",
+        "transaction_type": "Expense",
+        "description": "Team lunch",
+        "date": "2026-12-11T17:25:06.273188"
+    },
+    {
+        "amount": 2500.0,
+        "category": "Freelance",
+        "transaction_type": "Income",
+        "description": "Logo design payout",
+        "date": "2026-12-11T17:25:06.279710"
+    },
+    {
+        "amount": 650.0,
+        "category": "Entertainment",
+        "transaction_type": "Expense",
+        "description": "Weekend movie tickets",
+        "date": "2026-12-11T17:25:06.282544"
+    },
+    {
+        "amount": 1450.0,
+        "category": "Utilities",
+        "transaction_type": "Expense",
+        "description": "Electricity bill payment",
+        "date": "2026-12-11T17:25:06.290097"
+    },
+    {
+        "amount": 310.0,
+        "category": "Transport",
+        "transaction_type": "Expense",
+        "description": "Auto rickshaw commute",
+        "date": "2026-12-11T17:25:06.299833"
+    },
+    {
+        "amount": 980.0,
+        "category": "Healthcare",
+        "transaction_type": "Expense",
+        "description": "Pharmacy medicines",
+        "date": "2026-12-11T17:25:06.299833"
+    },
+    {
+        "amount": 2150.0,
+        "category": "Shopping",
+        "transaction_type": "Expense",
+        "description": "Running shoes",
+        "date": "2026-12-11T17:25:06.332213"
+    },
+    {
+        "amount": 540.0,
+        "category": "Food",
+        "transaction_type": "Expense",
+        "description": "Dinner order",
+        "date": "2026-12-11T17:25:06.338698"
+    },
+    {
+        "amount": 1100.0,
+        "category": "Groceries",
+        "transaction_type": "Expense",
+        "description": "Fresh fruits and vegetables",
+        "date": "2026-12-11T17:25:06.342906"
+    },
+    {
+        "amount": 499.0,
+        "category": "Subscriptions",
+        "transaction_type": "Expense",
+        "description": "Music streaming annual plan",
+        "date": "2026-12-11T17:25:06.349713"
+    },
+    {
+        "amount": 3200.0,
+        "category": "Travel",
+        "transaction_type": "Expense",
+        "description": "Train ticket booking",
+        "date": "2026-12-11T17:25:06.359654"
+    },
+    {
+        "amount": 195.0,
+        "category": "Food",
+        "transaction_type": "Expense",
+        "description": "Bakery items",
+        "date": "2026-12-11T17:25:06.367382"
+    },
+    {
+        "amount": 4500.0,
+        "category": "Dividends",
+        "transaction_type": "Income",
+        "description": "Quarterly stock dividend",
+        "date": "2026-12-11T17:25:06.372368"
+    },
+    {
+        "amount": 620.0,
+        "category": "Transport",
+        "transaction_type": "Expense",
+        "description": "Petrol refill",
+        "date": "2026-12-11T17:25:06.382284"
+    },
+    {
+        "amount": 1800.0,
+        "category": "Education",
+        "transaction_type": "Expense",
+        "description": "Python programming book",
+        "date": "2026-12-11T17:25:06.405237"
+    },
+    {
+        "amount": 890.0,
+        "category": "Groceries",
+        "transaction_type": "Expense",
+        "description": "Dairy and pantry restock",
+        "date": "2026-12-11T17:25:06.454744"
+    },
+    {
+        "amount": 1500.0,
+        "category": "Fitness",
+        "transaction_type": "Expense",
+        "description": "Monthly gym membership",
+        "date": "2026-12-11T17:25:06.466585"
+    },
+    {
+        "amount": 275.0,
+        "category": "Food",
+        "transaction_type": "Expense",
+        "description": "Lunch combo",
+        "date": "2026-12-11T17:25:06.478775"
+    },
+    {
+        "amount": 5200.0,
+        "category": "Shopping",
+        "transaction_type": "Expense",
+        "description": "Winter jacket",
+        "date": "2026-12-11T17:25:06.492072"
+    },
+    {
+        "amount": 640.0,
+        "category": "Utilities",
+        "transaction_type": "Expense",
+        "description": "Mobile postpaid bill",
+        "date": "2026-12-11T17:25:06.503352"
+    },
+    {
+        "amount": 8000.0,
+        "category": "Freelance",
+        "transaction_type": "Income",
+        "description": "Web app consulting milestone",
+        "date": "2026-12-11T17:25:06.509337"
+    },
+    {
+        "amount": 450.0,
+        "category": "Food",
+        "transaction_type": "Expense",
+        "description": "Cafe brunch",
+        "date": "2026-12-11T17:25:06.514354"
+    },
+    {
+        "amount": 1350.0,
+        "category": "Healthcare",
+        "transaction_type": "Expense",
+        "description": "Dental checkup",
+        "date": "2026-12-11T17:25:06.522715"
+    },
+    {
+        "amount": 920.0,
+        "category": "Entertainment",
+        "transaction_type": "Expense",
+        "description": "Concert entry pass",
+        "date": "2026-12-11T17:25:06.525014"
+    },
+    {
+        "amount": 340.0,
+        "category": "Transport",
+        "transaction_type": "Expense",
+        "description": "Airport cab drop",
+        "date": "2026-12-11T17:25:06.534102"
+    },
+    {
+        "amount": 2300.0,
+        "category": "Groceries",
+        "transaction_type": "Expense",
+        "description": "Monthly bulk provisions",
+        "date": "2026-12-11T17:25:06.539089"
+    },
+    {
+        "amount": 55000.0,
+        "category": "Salary",
+        "transaction_type": "Income",
+        "description": "December salary credit",
+        "date": "2026-12-11T17:25:06.542731"
+    },
+    {
+        "amount": 15000.0,
+        "category": "Rent",
+        "transaction_type": "Expense",
+        "description": "December apartment rent",
+        "date": "2026-12-11T17:25:06.542731"
+    },
+    {
+        "amount": 510.0,
+        "category": "Food",
+        "transaction_type": "Expense",
+        "description": "Biryani takeout",
+        "date": "2026-12-11T17:25:06.552214"
+    },
+    {
+        "amount": 780.0,
+        "category": "Utilities",
+        "transaction_type": "Expense",
+        "description": "Cooking gas cylinder refill",
+        "date": "2026-12-11T17:25:06.552214"
+    },
+    {
+        "amount": 1250.0,
+        "category": "Gifts",
+        "transaction_type": "Expense",
+        "description": "Birthday gift for friend",
+        "date": "2026-12-11T17:25:06.562313"
+    },
+    {
+        "amount": 290.0,
+        "category": "Food",
+        "transaction_type": "Expense",
+        "description": "Evening snacks and juice",
+        "date": "2026-12-11T17:25:06.566948"
+    },
+    {
+        "amount": 3500.0,
+        "category": "Bonus",
+        "transaction_type": "Income",
+        "description": "Year-end performance bonus",
+        "date": "2026-12-11T17:25:06.569968"
+    },
+    {
+        "amount": 670.0,
+        "category": "Transport",
+        "transaction_type": "Expense",
+        "description": "Highway toll and fuel",
+        "date": "2026-12-11T17:25:06.574973"
+    },
+    {
+        "amount": 1120.0,
+        "category": "Shopping",
+        "transaction_type": "Expense",
+        "description": "Desk organizer and lamp",
+        "date": "2026-12-11T17:25:06.574973"
+    },
+    {
+        "amount": 430.0,
+        "category": "Food",
+        "transaction_type": "Expense",
+        "description": "Pizza night",
+        "date": "2026-12-11T17:25:06.579983"
+    },
+    {
+        "amount": 950.0,
+        "category": "Groceries",
+        "transaction_type": "Expense",
+        "description": "Organic vegetables and oil",
+        "date": "2026-12-11T17:25:06.579983"
+    }
+]

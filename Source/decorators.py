@@ -6,7 +6,7 @@ import time
 from exceptions import InvalidAmountError
 
 
-# Decorator 1: Validate transaction amount
+""" Decorator 1: Validate transaction amount"""
 def validate_amount(func):
 
     @wraps(func)
@@ -26,7 +26,7 @@ def validate_amount(func):
     return wrapper
 
 
-# Decorator 2: Measure execution time
+"""Decorator 2: Measure execution time"""
 def timer(func):
 
     @wraps(func)
