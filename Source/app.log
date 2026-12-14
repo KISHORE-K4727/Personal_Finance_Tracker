@@ -56,3 +56,8 @@ exceptions.TransactionError: Invalid transaction type
 2026-12-11 17:01:00,209 - finance_tracker - INFO - Budget is healthy: Spent=800, Budget=10000
 2026-12-11 17:24:46,823 - finance_tracker - INFO - Budget is healthy: Spent=800, Budget=10000
 2026-12-11 17:25:05,953 - finance_tracker - INFO - Budget is healthy: Spent=800, Budget=10000
+2026-12-14 12:37:17,642 - finance_tracker - INFO - Budget is healthy: Spent=800, Budget=10000
+2026-12-14 12:41:24,650 - finance_tracker - INFO - Budget is healthy: Spent=800, Budget=10000
+2026-12-14 12:41:36,561 - finance_tracker - INFO - Budget is healthy: Spent=800, Budget=10000
+2026-12-14 12:41:49,087 - finance_tracker - INFO - Budget is healthy: Spent=800, Budget=10000
+2026-12-14 12:44:38,289 - finance_tracker - INFO - Budget is healthy: Spent=800, Budget=10000

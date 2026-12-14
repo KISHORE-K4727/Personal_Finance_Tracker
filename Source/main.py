@@ -1,7 +1,7 @@
 from datetime import date
-from models import Category, Transaction
-from transaction_manager import TransactionManager
-from exceptions import (
+from Source.models import Category, Transaction
+from Source.transaction_manager import TransactionManager
+from Source.exceptions import (
     TransactionError,
     InvalidAmountError,
     InvalidCategoryError,
@@ -43,7 +43,7 @@ with suppress(FileNotFoundError):
     with open("cleaned_sales_dat.csv", "r") as file:
         print(file.read())
         
-from transaction_context import transaction_context
+from Source.transaction_context import transaction_context
 
 with transaction_context():
     print("Adding transaction to Finance Tracker")
@@ -52,8 +52,8 @@ with transaction_context():
 
 
 
-from exceptions import TransactionError
-from logger_config import setup_logging
+from Source.exceptions import TransactionError
+from Source.logger_config import setup_logging
 
 
 logger = setup_logging()
@@ -139,7 +139,7 @@ check_budget(800, 10000)
 
 
 from pathlib import Path
-from io_manager import import_csv, export_json
+from Source.io_manager import import_csv, export_json
 
 def main():
     base_dir = Path(__file__).parent

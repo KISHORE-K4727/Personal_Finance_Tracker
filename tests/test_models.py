@@ -1,9 +1,26 @@
-
 from datetime import date
 import pytest
 
 from Source.models import Category, Transaction, Budget
+@pytest.fixture
+def sample_category():
+    return Category("Food", "Expense")
 
+
+@pytest.fixture
+def sample_transaction(sample_category):
+    return Transaction(
+        500,
+        sample_category,
+        "Expense",
+        "Lunch",
+        date(2026, 12, 8)
+    )
+
+
+@pytest.fixture
+def sample_budget(sample_category):
+    return Budget(sample_category, 5000, 3000)
 
 # TEST 1: Category creation
 def test_category_creation():
@@ -89,3 +106,21 @@ def test_transaction_string():
 def test_invalid_category_description():
     with pytest.raises(ValueError):
         Category("Food", "Expense", 12345)
+
+
+from Source.exceptions import InvalidAmountError
+
+@pytest.mark.parametrize(
+    "amount",
+    [0, -100, -500]
+)
+def test_invalid_transaction_amounts(sample_category, amount):
+
+    with pytest.raises(InvalidAmountError):
+        Transaction(
+            amount,
+            sample_category,
+            "Expense",
+            "Test",
+            date(2026, 12, 8)
+        )

@@ -2,7 +2,7 @@ class TransactionError(Exception):
     """Base exception for transaction-related errors."""
 
 
-class InvalidAmountError(TransactionError):
+class InvalidAmountError(TransactionError,ValueError):
     """Raised when transaction amount is invalid."""
 
 
