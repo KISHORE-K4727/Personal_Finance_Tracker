@@ -4,3 +4,7 @@ pytest
 mypy
 myyaml
 jsonschema
+pytest-cov
+coverage-badge
+pymysql
+alembic

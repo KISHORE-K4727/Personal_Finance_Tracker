@@ -1,5 +1,6 @@
 from Source.decorators import validate_amount
 from datetime import date
+
 from Source.exceptions import (
     TransactionError,
     InvalidAmountError,
@@ -41,7 +42,7 @@ class Category:
 
 class Transaction:
     """Represents an income or expense transaction."""
-
+   
     __slots__ = (
         "amount",
         "category",
@@ -144,3 +145,7 @@ class Budget:
             f"{self.category.name}: "
             f"Rs.{self.spent_amount}/Rs.{self.limit_amount}"
         )
+    def is_over_budget(self):
+        if self.spent_amount > self.limit_amount:
+            return True
+        return False
