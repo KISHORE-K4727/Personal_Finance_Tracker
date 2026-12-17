@@ -16,3 +16,10 @@ class InvalidDateError(TransactionError):
 
 class TransactionNotFoundError(TransactionError):
     """Raised when a transaction cannot be found."""
+
+class BudgetError(Exception):
+    """Base exception for budget-related errors."""
+
+class BudgetExceededError(BudgetError):
+    """Raised when spending in a category exceeds its monthly budget limit."""
+   
