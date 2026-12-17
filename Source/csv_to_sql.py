@@ -5,7 +5,7 @@ from pathlib import Path
 from sqlalchemy import text
 
 from Source.database import SessionLocal
-from Source.db_models import TransactionDB
+from Source.db_models import TransactionDB, CategoryDB
 
 from datetime import date
 from pathlib import Path
@@ -26,6 +26,29 @@ TRANSACTION_SCHEMA = {
     },
     "required": ["amount", "category", "transaction_type"]
 }
+def get_or_create_category(session, name: str, category_type: str, category_cache: dict) -> CategoryDB:
+    """Return an existing CategoryDB row or insert a new one and flush to get its ID."""
+    key = (name.lower(), category_type)
+    if key in category_cache:
+        return category_cache[key]
+
+    category_obj = (
+        session.query(CategoryDB)
+        .filter(CategoryDB.name == name, CategoryDB.category_type == category_type)
+        .first()
+    )
+
+    if not category_obj:
+        category_obj = CategoryDB(
+            name=name,
+            category_type=category_type,
+            description=f"{name} {category_type.lower()} category"
+        )
+        session.add(category_obj)
+        session.flush()  # Generates category_obj.id immediately without committing yet
+
+    category_cache[key] = category_obj
+    return category_obj
 
 def migrate_csv_to_mysql(csv_file):
 
@@ -34,7 +57,7 @@ def migrate_csv_to_mysql(csv_file):
     valid_count = 0
     inserted_count = 0
     invalid_count = 0
-
+    category_cache = {}
     try:
         with open(csv_file, mode="r", newline="", encoding="utf-8") as file:
 
@@ -62,10 +85,15 @@ def migrate_csv_to_mysql(csv_file):
                         description=row_data["description"],
                         transaction_date=parsed_date
                     )
-
+                    db_category = get_or_create_category(
+                        session,
+                        cat.name,
+                        cat.category_type,
+                        category_cache
+                    )
                     transaction = TransactionDB(
                         amount=tx.amount,
-                        category=tx.category.name,
+                        category_id=db_category.id,
                         transaction_type=tx.transaction_type,
                         description=tx.description,
                         transaction_date=parsed_date
