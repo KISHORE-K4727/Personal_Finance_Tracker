@@ -1,9 +1,9 @@
 from sqlalchemy import Column, Integer, Float, String, Date, ForeignKey, UniqueConstraint
 from sqlalchemy.orm import relationship
-from .database import Base
+from Source.extensions import db
 
 
-class CategoryDB(Base):
+class CategoryDB(db.Model):
     __tablename__ = "categories"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -26,7 +26,7 @@ class CategoryDB(Base):
     """transactions = relationship("TransactionDB", back_populates="category")"""
 
 
-class TransactionDB(Base):
+class TransactionDB(db.Model):
     __tablename__ = "transactions"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
@@ -44,7 +44,7 @@ class TransactionDB(Base):
     
     """category = relationship("CategoryDB", back_populates="transactions")"""
 
-class BudgetDB(Base):
+class BudgetDB(db.Model):
     __tablename__ = "budgets"
 
     id = Column(Integer, primary_key=True, autoincrement=True)

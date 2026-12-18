@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Monthly Budgets{% endblock %}
+
+{% block content %}
+<h2>Monthly Budgets</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Category</th>
+            <th>Year-Month</th>
+            <th>Monthly Limit (₹)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for b in budgets %}
+        <tr>
+            <td>{{ b.category.name }}</td>
+            <td>{{ b.year }}-{{ "%02d"|format(b.month) }}</td>
+            <td>₹{{ "%.2f"|format(b.limit_amount) }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="3">No budgets configured yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

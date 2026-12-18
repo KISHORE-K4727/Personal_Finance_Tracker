@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Personal Finance Tracker{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 2rem; background: #f9fafb; }
+        nav { margin-bottom: 1.5rem; padding: 0.75rem 1rem; background: #1e293b; border-radius: 6px; }
+        nav a { color: #fff; text-decoration: none; margin-right: 1.5rem; font-weight: bold; }
+        table { width: 100%; border-collapse: collapse; background: #fff; }
+        th, td { padding: 0.75rem; border: 1px solid #e2e8f0; text-align: left; }
+        th { background: #f1f5f9; }
+        .income { color: #16a34a; font-weight: bold; }
+        .expense { color: #dc2626; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('transactions.list_transactions') }}">Transactions</a>
+        <a href="{{ url_for('budget.view_budgets') }}">Budgets</a>
+    </nav>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
