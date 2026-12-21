@@ -1,4 +1,4 @@
-from flask import Flask, redirect, url_for
+from flask import Flask, redirect, url_for, jsonify, request
 from Source.config import config_by_name
 from Source.extensions import db
 
@@ -14,6 +14,31 @@ def create_app(config_name="dev"):
     from Source.routes.budget import budget_bp
     app.register_blueprint(transactions_bp)
     app.register_blueprint(budget_bp)
+
+
+    # Register REST API Blueprint
+    from Source.routes.api import api_bp
+    app.register_blueprint(api_bp)
+
+    # Global Error Handlers
+    @app.errorhandler(400)
+    def bad_request(error):
+        return jsonify({"error": "Bad Request", "details": str(error)}), 400
+
+    @app.errorhandler(404)
+    def not_found(error):
+        if request.path.startswith("/api/"):
+            return jsonify({"error": "API endpoint or resource not found"}), 404
+        return "404 - Page Not Found", 404
+
+    @app.errorhandler(405)
+    def method_not_allowed(error):
+        return jsonify({"error": "HTTP method not allowed for this endpoint"}), 405
+
+    @app.errorhandler(500)
+    def internal_error(error):
+        db.session.rollback()
+        return jsonify({"error": "Internal server error"}), 500
 
     @app.route("/")
     def home():

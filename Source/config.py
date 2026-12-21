@@ -1,6 +1,7 @@
 import os
+from dotenv import load_dotenv
 from Source.database import DATABASE_URL
-
+load_dotenv()  # Load environment variables from .env file
 class Config:
     SECRET_KEY = os.environ.get("SECRET_KEY", "dev-secret-key")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
