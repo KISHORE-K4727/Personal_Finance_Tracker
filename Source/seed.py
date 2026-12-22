@@ -35,11 +35,13 @@ def seed_demo_data():
                 session.add(BudgetDB(category_id=cat_id, year=2026, month=12, limit_amount=limit))
 
         # 3. Add demo transactions only if the table is empty
-        if session.query(TransactionDB).count() == 0:
+        if session.query(TransactionDB):
             session.add_all([
-                TransactionDB(amount=2500, category_id=food.id, transaction_type="Expense", description="Team lunch", transaction_date=date(2026, 12, 5)),
+               
                 TransactionDB(amount=15000, category_id=rent.id, transaction_type="Expense", description="December rent", transaction_date=date(2026, 12, 1)),
                 TransactionDB(amount=1000000, category_id=shopping.id, transaction_type="Expense", description="Electronics", transaction_date=date(2026, 12, 10)),
+                TransactionDB(amount=1000000, category_id=shopping.id, transaction_type="Expense", description="Electronics", transaction_date=date(2026, 12, 10))
+                
             ])
 
         session.commit()

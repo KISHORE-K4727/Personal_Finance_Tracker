@@ -20,7 +20,7 @@ except BudgetExceededError as e:
 
 # Test Case 3: Within budget
 try:
-    check_budget(15000, 2000)
+    check_budget(1500, 2000)
 
 except BudgetExceededError as e:
     print(e)

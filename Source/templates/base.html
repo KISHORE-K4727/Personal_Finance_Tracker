@@ -3,22 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <title>{% block title %}Personal Finance Tracker{% endblock %}</title>
-    <style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<style>
         body { font-family: Arial, sans-serif; margin: 2rem; background: #f9fafb; }
-        nav { margin-bottom: 1.5rem; padding: 0.75rem 1rem; background: #1e293b; border-radius: 6px; }
-        nav a { color: #fff; text-decoration: none; margin-right: 1.5rem; font-weight: bold; }
+        nav { display: flex; justify-content: space-between; margin-bottom: 1.5rem; padding: 0.75rem 1rem; background: #1e293b; border-radius: 6px; color: #fff; }
+        nav a { color: #fff; text-decoration: none; margin-right: 1.2rem; font-weight: bold; }
+        .flash { padding: 0.75rem; margin-bottom: 1rem; border-radius: 4px; background: #fef3c7; border: 1px solid #f59e0b; }
+        .form-card { max-width: 400px; background: #fff; padding: 1.5rem; border-radius: 8px; border: 1px solid #e2e8f0; }
+        .form-card input[type="text"], .form-card input[type="email"], .form-card input[type="password"] { width: 95%; padding: 0.5rem; margin: 0.4rem 0 1rem 0; }
+        .form-card button { padding: 0.6rem 1.2rem; background: #2563eb; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
         table { width: 100%; border-collapse: collapse; background: #fff; }
         th, td { padding: 0.75rem; border: 1px solid #e2e8f0; text-align: left; }
         th { background: #f1f5f9; }
         .income { color: #16a34a; font-weight: bold; }
         .expense { color: #dc2626; font-weight: bold; }
     </style>
-</head>
 <body>
     <nav>
-        <a href="{{ url_for('transactions.list_transactions') }}">Transactions</a>
-        <a href="{{ url_for('budget.view_budgets') }}">Budgets</a>
+        <div>
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('transactions.list_transactions') }}">Transactions</a>
+                <a href="{{ url_for('budget.view_budgets') }}">Budgets</a>
+            {% endif %}
+        </div>
+        <div>
+            {% if current_user.is_authenticated %}
+                <span>Welcome, {{ current_user.username }} | </span>
+                <a href="{{ url_for('auth.logout') }}">Logout</a>
+            {% else %}
+                <a href="{{ url_for('auth.login') }}">Login</a>
+                <a href="{{ url_for('auth.register') }}">Register</a>
+            {% endif %}
+        </div>
     </nav>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for msg in messages %}
+                <div class="flash">{{ msg }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
     <main>
         {% block content %}{% endblock %}
     </main>

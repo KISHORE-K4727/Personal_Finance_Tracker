@@ -104,3 +104,5 @@ def delete_transaction(tx_id):
     db.session.delete(tx)
     db.session.commit()
     return jsonify({"message": f"Transaction {tx_id} deleted successfully"}), 200
+
+
