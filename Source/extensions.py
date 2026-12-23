@@ -16,3 +16,7 @@ login_manager = LoginManager()
 login_manager.login_view = "auth.login"
 #login_manager.login_message = "Please log in to access your finance tracker."
 login_manager.login_message_category = "warning"
+
+from flask_wtf.csrf import CSRFProtect
+
+csrf = CSRFProtect()

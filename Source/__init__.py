@@ -1,6 +1,6 @@
 from flask import Flask, redirect, url_for, jsonify, request
 from Source.config import config_by_name
-from Source.extensions import db, login_manager
+from Source.extensions import db, login_manager, csrf
 
 def create_app(config_name="dev"):
     app = Flask(__name__)
@@ -9,6 +9,7 @@ def create_app(config_name="dev"):
     # Initialize Flask-SQLAlchemy
     db.init_app(app)
     login_manager.init_app(app)
+    csrf.init_app(app)
         # Register Blueprints
     from Source.routes.auth import auth_bp
     from Source.routes.transactions import transactions_bp
@@ -19,7 +20,9 @@ def create_app(config_name="dev"):
     app.register_blueprint(transactions_bp)
     app.register_blueprint(budget_bp)
     app.register_blueprint(api_bp)
-    
+
+        # Exempt JSON REST API from HTML form CSRF checks
+    csrf.exempt(api_bp)
       # Creates the new 'users' table in MySQL if it doesn't exist yet
     with app.app_context():
      from Source import db_models  
