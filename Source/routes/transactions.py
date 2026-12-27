@@ -7,7 +7,7 @@ from flask_login import login_required
 from Source.extensions import db
 from Source.db_models import CategoryDB, TransactionDB
 from Source.forms import TransactionForm
-
+from Source.currency_service import get_inr_to_usd_rate
 
 transactions_bp = Blueprint(
     "transactions",
@@ -94,11 +94,36 @@ def list_transactions():
         .all()
     )
 
+
+
+    all_transactions = (
+        TransactionDB.query
+        .order_by(TransactionDB.transaction_date.desc(), TransactionDB.id.desc())
+        .all()
+    )
+
+    rate_info = get_inr_to_usd_rate()
+    usd_rate = rate_info["rate"]
+
+    total_expense_inr = sum(tx.amount for tx in all_transactions if tx.transaction_type == "Expense")
+    total_income_inr = sum(tx.amount for tx in all_transactions if tx.transaction_type == "Income")
+
+    totals = {
+        "expense_inr": total_expense_inr,
+        "expense_usd": round(total_expense_inr * usd_rate, 2),
+        "income_inr": total_income_inr,
+        "income_usd": round(total_income_inr * usd_rate, 2),
+    }
+
     return render_template(
         "transactions.html",
         transactions=all_transactions,
-        form=form
+        form=form,
+        rate_info=rate_info,
+        totals=totals,
     )
+
+    
 
 @transactions_bp.route("/delete/<int:tx_id>", methods=["POST"])
 @login_required

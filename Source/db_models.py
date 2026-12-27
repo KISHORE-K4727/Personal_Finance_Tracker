@@ -61,7 +61,9 @@ class TransactionDB(db.Model):
     transaction_type = Column(String(20), nullable=False)
     description = Column(String(255))
     transaction_date = Column(Date, nullable=False)
-
+    def amount_in_usd(self, usd_rate: float) -> float:
+        """Map live exchange rate onto this transaction's INR amount."""
+        return round(self.amount * usd_rate, 2)
     """ORM relationship so you can access tx.category.name directly"""
     
     """category = relationship("CategoryDB", back_populates="transactions")"""

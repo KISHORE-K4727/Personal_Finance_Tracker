@@ -1,13 +1,101 @@
 
 {% extends "base.html" %}
 
-{% block title %}Transactions{% endblock %}
+{% block title %}Dashboard & Transactions{% endblock %}
 
 {% block content %}
 
+<!-- Dashboard Heading + Live Exchange Rate -->
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+
+    <h3 class="mb-0">Finance Dashboard</h3>
+
+    <span class="badge bg-info text-dark fs-6 px-3 py-2">
+
+        Live Rate: 1 INR = ${{ "%.5f"|format(rate_info.rate) }} USD
+
+        <small class="ms-1">
+            ({{ "Cached" if rate_info.cached else "Live" }}
+            • {{ rate_info.source }})
+        </small>
+
+    </span>
+
+</div>
+
+
+<!-- Income and Expense Summary -->
+
+<div class="row g-3 mb-4">
+
+    <!-- Total Expenses -->
+
+    <div class="col-md-6">
+
+        <div class="card border-danger shadow-sm">
+
+            <div class="card-body">
+
+                <h6 class="text-muted mb-1">
+                    Total Spend (Expenses)
+                </h6>
+
+                <h4 class="text-danger mb-0">
+
+                    ${{ "%.2f"|format(totals.expense_usd) }} USD
+
+                    <small class="text-muted fs-6">
+                        (₹{{ "%.2f"|format(totals.expense_inr) }})
+                    </small>
+
+                </h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Total Income -->
+
+    <div class="col-md-6">
+
+        <div class="card border-success shadow-sm">
+
+            <div class="card-body">
+
+                <h6 class="text-muted mb-1">
+                    Total Income
+                </h6>
+
+                <h4 class="text-success mb-0">
+
+                    ${{ "%.2f"|format(totals.income_usd) }} USD
+
+                    <small class="text-muted fs-6">
+                        (₹{{ "%.2f"|format(totals.income_inr) }})
+                    </small>
+
+                </h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Add Transaction + Transaction Listing -->
+
 <div class="row g-4">
 
-    <!-- Add Transaction Card -->
+
+    <!-- Add Transaction Card (Existing Form Preserved) -->
+
     <div class="col-md-4">
 
         <div class="card shadow-sm">
@@ -23,6 +111,7 @@
                     {{ form.hidden_tag() }}
 
                     <!-- Amount -->
+
                     <div class="mb-3">
 
                         {{ form.amount.label(class="form-label") }}
@@ -39,7 +128,9 @@
 
                     </div>
 
+
                     <!-- Category -->
+
                     <div class="mb-3">
 
                         {{ form.category_id.label(class="form-label") }}
@@ -52,7 +143,9 @@
 
                     </div>
 
+
                     <!-- Transaction Type -->
+
                     <div class="mb-3">
 
                         {{ form.transaction_type.label(class="form-label") }}
@@ -65,7 +158,9 @@
 
                     </div>
 
+
                     <!-- Description -->
+
                     <div class="mb-3">
 
                         {{ form.description.label(class="form-label") }}
@@ -81,7 +176,9 @@
 
                     </div>
 
+
                     <!-- Date -->
+
                     <div class="mb-3">
 
                         {{ form.date.label(class="form-label") }}
@@ -97,23 +194,30 @@
 
                     </div>
 
+
                     <!-- Submit -->
+
                     {{ form.submit(class="btn btn-primary w-100") }}
 
                 </form>
 
             </div>
+
         </div>
+
     </div>
 
 
     <!-- Transaction Listing Card -->
+
     <div class="col-md-8">
 
         <div class="card shadow-sm">
 
             <div class="card-header bg-white fw-bold">
+
                 All Transactions ({{ transactions|length }})
+
             </div>
 
             <div class="table-responsive">
@@ -127,11 +231,13 @@
                             <th>Category</th>
                             <th>Type</th>
                             <th>Description</th>
-                            <th>Amount (₹)</th>
+                            <th>Amount (INR)</th>
+                            <th>Amount (USD)</th>
                             <th>Action</th>
                         </tr>
 
                     </thead>
+
 
                     <tbody>
 
@@ -144,16 +250,37 @@
                             <td>{{ tx.category.name }}</td>
 
                             <td>
+
                                 <span class="badge bg-{{ 'success' if tx.transaction_type == 'Income' else 'danger' }}">
+
                                     {{ tx.transaction_type }}
+
                                 </span>
+
                             </td>
 
                             <td>{{ tx.description }}</td>
 
+
+                            <!-- Original INR Amount -->
+
                             <td class="fw-bold">
+
                                 ₹{{ "%.2f"|format(tx.amount) }}
+
                             </td>
+
+
+                            <!-- Converted USD Amount -->
+
+                            <td class="text-primary fw-semibold">
+
+                                ${{ "%.2f"|format(tx.amount_in_usd(rate_info.rate)) }}
+
+                            </td>
+
+
+                            <!-- Delete Action -->
 
                             <td>
 
@@ -167,7 +294,9 @@
 
                                     <button type="submit"
                                             class="btn btn-outline-danger btn-sm">
+
                                         Delete
+
                                     </button>
 
                                 </form>
@@ -176,13 +305,18 @@
 
                         </tr>
 
+
                         {% else %}
 
                         <tr>
-                            <td colspan="6"
+
+                            <td colspan="7"
                                 class="text-center text-muted py-4">
+
                                 No transactions recorded yet.
+
                             </td>
+
                         </tr>
 
                         {% endfor %}
@@ -192,7 +326,9 @@
                 </table>
 
             </div>
+
         </div>
+
     </div>
 
 </div>
