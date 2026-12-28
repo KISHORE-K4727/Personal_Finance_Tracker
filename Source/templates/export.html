@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Export Transactions{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white fw-bold">
+                Export Filtered Transactions
+            </div>
+            <div class="card-body">
+                <form method="GET" action="{{ url_for('files.export_csv') }}">
+                    <div class="mb-3">
+                        <label class="form-label">Transaction Type</label>
+                        <select name="type" class="form-select">
+                            <option value="">All (Income &amp; Expense)</option>
+                            <option value="Expense">Expense Only</option>
+                            <option value="Income">Income Only</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Start Date (Optional)</label>
+                        <input type="date" name="start_date" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">End Date (Optional)</label>
+                        <input type="date" name="end_date" class="form-control">
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success">
+                            Download Filtered CSV
+                        </button>
+                        <button type="submit" formaction="{{ url_for('files.export_pdf') }}" class="btn btn-danger">
+                            Download PDF Report (ReportLab)
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

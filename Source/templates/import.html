@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Import CSV{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white fw-bold">
+                Import Transactions from CSV
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('files.import_page') }}" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div class="mb-3">
+                        <label class="form-label">Select CSV File (.csv only)</label>
+                        <input type="file" name="file" accept=".csv" class="form-control" required>
+                        <div class="form-text">Required columns: <code>amount, category, transaction_type, description, date</code></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Upload &amp; Preview First 5 Rows</button>
+                </form>
+
+                {% if preview_rows %}
+                <hr class="my-4">
+                <h5>Preview: First {{ preview_rows|length }} of {{ total_valid }} Valid Rows (<code>{{ filename }}</code>)</h5>
+
+                {% if skipped_errors %}
+                    <div class="alert alert-warning small">
+                        <strong>Skipped {{ skipped_errors|length }} malformed row(s):</strong>
+                        <ul class="mb-0">
+                            {% for err in skipped_errors[:5] %}
+                                <li>{{ err }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+
+                <div class="table-responsive mb-3">
+                    <table class="table table-sm table-bordered">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Date</th>
+                                <th>Category</th>
+                                <th>Type</th>
+                                <th>Amount (₹)</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for row in preview_rows %}
+                            <tr>
+                                <td>{{ row.date }}</td>
+                                <td>{{ row.category }}</td>
+                                <td>{{ row.transaction_type }}</td>
+                                <td>₹{{ "%.2f"|format(row.amount) }}</td>
+                                <td>{{ row.description }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <form method="POST" action="{{ url_for('files.confirm_import') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-success">
+                        Confirm &amp; Import All {{ total_valid }} Transactions
+                    </button>
+                    <a href="{{ url_for('files.import_page') }}" class="btn btn-outline-secondary ms-2">Cancel</a>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

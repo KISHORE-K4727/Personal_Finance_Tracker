@@ -30,11 +30,14 @@
                     </a>
                     <a class="nav-link"
                        href="{{ url_for('dashboard.view_dashboard') }}">
-                        Dashboard
+                        Dashboard 
+                    </a>
                     <a class="nav-link"
                        href="{{ url_for('budget.view_budgets') }}">
                         Budgets
-                    </a>
+                    </a>    
+                <a class="nav-link" href="{{ url_for('files.import_page') }}">Import</a>
+                <a class="nav-link" href="{{ url_for('files.export_page') }}">Export</a>  
                 {% endif %}
             </div>
 
