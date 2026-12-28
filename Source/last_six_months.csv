@@ -1,0 +1,37 @@
+amount,category,transaction_type,description,date
+450,Food,Expense,Groceries,2026-07-03
+220,Food,Expense,Lunch,2026-07-08
+12000,Rent,Expense,Monthly rent,2026-07-01
+850,Travel,Expense,Local transport,2026-07-14
+1500,Utilities,Expense,Electricity bill,2026-07-20
+3000,Salary,Income,Monthly salary,2026-07-05
+600,Food,Expense,Groceries,2026-08-04
+350,Food,Expense,Dinner,2026-08-12
+12000,Rent,Expense,Monthly rent,2026-08-01
+1200,Travel,Expense,Bus and train,2026-08-16
+1800,Utilities,Expense,Internet and electricity,2026-08-21
+3000,Salary,Income,Monthly salary,2026-08-05
+700,Food,Expense,Groceries,2026-09-02
+400,Food,Expense,Restaurant,2026-09-11
+12000,Rent,Expense,Monthly rent,2026-09-01
+950,Travel,Expense,Fuel,2026-09-17
+1600,Utilities,Expense,Electricity bill,2026-09-22
+3000,Salary,Income,Monthly salary,2026-09-05
+550,Food,Expense,Groceries,2026-10-06
+300,Food,Expense,Lunch,2026-10-13
+12000,Rent,Expense,Monthly rent,2026-10-01
+1400,Travel,Expense,Transport,2026-10-18
+1900,Utilities,Expense,Electricity and internet,2026-10-23
+3000,Salary,Income,Monthly salary,2026-10-05
+800,Food,Expense,Groceries,2026-11-03
+450,Food,Expense,Dinner,2026-11-15
+12000,Rent,Expense,Monthly rent,2026-11-01
+1700,Travel,Expense,Travel expenses,2026-11-19
+1750,Utilities,Expense,Electricity bill,2026-11-24
+3000,Salary,Income,Monthly salary,2026-11-05
+900,Food,Expense,Groceries,2026-12-02
+500,Food,Expense,Restaurant,2026-12-10
+12000,Rent,Expense,Monthly rent,2026-12-01
+2100,Travel,Expense,Holiday travel,2026-12-16
+2000,Utilities,Expense,Electricity and internet,2026-12-22
+3000,Salary,Income,Monthly salary,2026-12-05

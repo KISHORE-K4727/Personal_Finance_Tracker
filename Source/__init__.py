@@ -15,12 +15,14 @@ def create_app(config_name="dev"):
     from Source.routes.transactions import transactions_bp
     from Source.routes.budget import budget_bp
     from Source.routes.api import api_bp
-
+    from Source.routes.dashboard import dashboard_bp
+   
     app.register_blueprint(auth_bp)
     app.register_blueprint(transactions_bp)
     app.register_blueprint(budget_bp)
     app.register_blueprint(api_bp)
-
+    app.register_blueprint(dashboard_bp)
+    
         # Exempt JSON REST API from HTML form CSRF checks
     csrf.exempt(api_bp)
       # Creates the new 'users' table in MySQL if it doesn't exist yet

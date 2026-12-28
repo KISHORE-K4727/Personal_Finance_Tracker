@@ -128,7 +128,7 @@ def migrate_csv_to_mysql(csv_file):
 
 if __name__ == "__main__":
 
-    csv_path = Path(__file__).parent / "test_transactions.csv"
+    csv_path = Path(__file__).parent / "last_six_months.csv"
     if csv_path.exists():
         migrate_csv_to_mysql(csv_path)
     else:

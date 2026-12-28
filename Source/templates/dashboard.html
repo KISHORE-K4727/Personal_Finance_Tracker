@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Analytics Dashboard{% endblock %}
+
+{% block content %}
+<!-- Header + Live USD Rate Badge -->
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-0">Spending Dashboard</h2>
+        <p class="text-muted mb-0">Live overview from your database</p>
+    </div>
+    <span class="badge bg-info text-dark fs-6 px-3 py-2">
+        Total Spend: ${{ "%.2f"|format(total_expense_usd) }} USD (₹{{ "%.2f"|format(total_expense_inr) }})
+        • 1 INR = ${{ "%.5f"|format(rate_info.rate) }}
+    </span>
+</div>
+
+<!-- Responsive Bootstrap Grid for the Two Charts -->
+<div class="row g-4">
+    <!-- Chart 1: Spending by Category (Doughnut Chart) -->
+    <div class="col-lg-5 col-md-12">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white fw-bold">
+                Spending by Category (₹)
+            </div>
+            <div class="card-body d-flex align-items-center justify-content-center">
+                {% if category_labels %}
+                    <canvas id="categoryDoughnutChart"></canvas>
+                {% else %}
+                    <p class="text-muted">No expense data available yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart 2: Monthly Spending Trend - Last 6 Months (Bar + Trend Line) -->
+    <div class="col-lg-7 col-md-12">
+        <div class="card shadow-sm h-100">
+            <div class="card-header bg-white fw-bold">
+                Monthly Spending Trend (Last 6 Months)
+            </div>
+        <div class="card-body">
+        <div style="position: relative; height: 320px;">
+        <canvas id="monthlyTrendChart"></canvas>
+    </div>
+</div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script id="dashboard-data" type="application/json">
+    {
+        "categoryLabels": {{ category_labels | tojson }},
+        "categoryValues": {{ category_values | tojson }},
+        "monthLabels": {{ month_labels | tojson }},
+        "monthValues": {{ month_values | tojson }}
+    }
+</script>
+
+<script>
+    // Parse the JSON block cleanly in pure JavaScript
+    const chartData = JSON.parse(document.getElementById("dashboard-data").textContent);
+    const { categoryLabels, categoryValues, monthLabels, monthValues } = chartData;
+
+    // 1. Doughnut Chart: Spending by Category
+    const doughnutCtx = document.getElementById("categoryDoughnutChart");
+    if (doughnutCtx && categoryLabels.length > 0) {
+        new Chart(doughnutCtx, {
+            type: "doughnut",
+            data: {
+                labels: categoryLabels,
+                datasets: [{
+                    label: "Total Spend (₹)",
+                    data: categoryValues,
+                    backgroundColor: [
+                        "#2563eb", "#dc2626", "#16a34a", "#f59e0b",
+                        "#7c3aed", "#0891b2", "#db2777", "#4b5563"
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: "bottom" }
+                }
+            }
+        });
+    }
+
+    // 2. Bar + Trend Line Chart: Last 6 Months
+    const trendCtx = document.getElementById("monthlyTrendChart");
+    if (trendCtx) {
+        new Chart(trendCtx, {
+            data: {
+                labels: monthLabels,
+                datasets: [
+                    {
+                        type: "bar",
+                        label: "Monthly Spend (₹)",
+                        data: monthValues,
+                        backgroundColor: "rgba(37, 99, 235, 0.75)",
+                        borderRadius: 6
+                    },
+                    {
+                        type: "line",
+                        label: "Trend Line",
+                        data: monthValues,
+                        borderColor: "#dc2626",
+                        backgroundColor: "#dc2626",
+                        tension: 0.3,
+                        fill: false
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true }
+                },
+                plugins: {
+                    legend: { position: "bottom" }
+                }
+            }
+        });
+    }
+</script>
+{% endblock %}
