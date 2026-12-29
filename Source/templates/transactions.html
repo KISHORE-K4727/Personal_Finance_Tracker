@@ -1,336 +1,230 @@
-
 {% extends "base.html" %}
-
-{% block title %}Dashboard & Transactions{% endblock %}
+{% block title %}Transactions{% endblock %}
 
 {% block content %}
-
-<!-- Dashboard Heading + Live Exchange Rate -->
-
-<div class="d-flex justify-content-between align-items-center mb-3">
-
-    <h3 class="mb-0">Finance Dashboard</h3>
-
+<!-- Top Summary + Live USD Rate Badge -->
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Transactions</h3>
     <span class="badge bg-info text-dark fs-6 px-3 py-2">
-
         Live Rate: 1 INR = ${{ "%.5f"|format(rate_info.rate) }} USD
-
-        <small class="ms-1">
-            ({{ "Cached" if rate_info.cached else "Live" }}
-            • {{ rate_info.source }})
-        </small>
-
+        <small class="ms-1">({{ "Cached" if rate_info.cached else "Live" }})</small>
     </span>
-
 </div>
 
-
-<!-- Income and Expense Summary -->
+{% set is_filtered = filters.search or filters.category or filters.month or filters.start_date or filters.end_date %}
 
 <div class="row g-3 mb-4">
-
-    <!-- Total Expenses -->
-
     <div class="col-md-6">
-
         <div class="card border-danger shadow-sm">
-
             <div class="card-body">
-
-                <h6 class="text-muted mb-1">
-                    Total Spend (Expenses)
-                </h6>
-
+                <h6 class="text-muted mb-1">{{ 'Filtered' if is_filtered else 'Total' }} Spend (Expenses)</h6>
                 <h4 class="text-danger mb-0">
-
                     ${{ "%.2f"|format(totals.expense_usd) }} USD
-
-                    <small class="text-muted fs-6">
-                        (₹{{ "%.2f"|format(totals.expense_inr) }})
-                    </small>
-
+                    <small class="text-muted fs-6">(₹{{ "%.2f"|format(totals.expense_inr) }})</small>
                 </h4>
-
             </div>
-
         </div>
-
     </div>
-
-
-    <!-- Total Income -->
-
     <div class="col-md-6">
-
         <div class="card border-success shadow-sm">
-
             <div class="card-body">
-
-                <h6 class="text-muted mb-1">
-                    Total Income
-                </h6>
-
+                <h6 class="text-muted mb-1">{{ 'Filtered' if is_filtered else 'Total' }} Income</h6>
                 <h4 class="text-success mb-0">
-
                     ${{ "%.2f"|format(totals.income_usd) }} USD
-
-                    <small class="text-muted fs-6">
-                        (₹{{ "%.2f"|format(totals.income_inr) }})
-                    </small>
-
+                    <small class="text-muted fs-6">(₹{{ "%.2f"|format(totals.income_inr) }})</small>
                 </h4>
-
             </div>
-
         </div>
-
     </div>
-
 </div>
 
 
-<!-- Add Transaction + Transaction Listing -->
-
 <div class="row g-4">
-
-
-    <!-- Add Transaction Card (Existing Form Preserved) -->
-
-    <div class="col-md-4">
-
+    <!-- Left Card: Add Transaction Form -->
+    <div class="col-lg-4">
         <div class="card shadow-sm">
-
             <div class="card-header bg-primary text-white fw-bold">
                 Add New Transaction
             </div>
-
             <div class="card-body">
-
                 <form method="POST" novalidate>
-
                     {{ form.hidden_tag() }}
-
-                    <!-- Amount -->
-
                     <div class="mb-3">
-
                         {{ form.amount.label(class="form-label") }}
-
-                        {{ form.amount(
-                            class="form-control",
-                            placeholder="0.00",
-                            step="0.01"
-                        ) }}
-
+                        {{ form.amount(class="form-control", placeholder="0.00", step="100", min="0") }}
                         {% for err in form.amount.errors %}
                             <div class="text-danger small">{{ err }}</div>
                         {% endfor %}
-
                     </div>
-
-
-                    <!-- Category -->
-
                     <div class="mb-3">
-
                         {{ form.category_id.label(class="form-label") }}
-
                         {{ form.category_id(class="form-select") }}
-
-                        {% for err in form.category_id.errors %}
-                            <div class="text-danger small">{{ err }}</div>
-                        {% endfor %}
-
                     </div>
-
-
-                    <!-- Transaction Type -->
-
                     <div class="mb-3">
-
                         {{ form.transaction_type.label(class="form-label") }}
-
                         {{ form.transaction_type(class="form-select") }}
-
-                        {% for err in form.transaction_type.errors %}
-                            <div class="text-danger small">{{ err }}</div>
-                        {% endfor %}
-
                     </div>
-
-
-                    <!-- Description -->
-
                     <div class="mb-3">
-
                         {{ form.description.label(class="form-label") }}
-
-                        {{ form.description(
-                            class="form-control",
-                            placeholder="Optional note"
-                        ) }}
-
-                        {% for err in form.description.errors %}
-                            <div class="text-danger small">{{ err }}</div>
-                        {% endfor %}
-
+                        {{ form.description(class="form-control", placeholder="Optional note") }}
                     </div>
-
-
-                    <!-- Date -->
-
                     <div class="mb-3">
-
                         {{ form.date.label(class="form-label") }}
-
-                        {{ form.date(
-                            class="form-control",
-                            type="date"
-                        ) }}
-
-                        {% for err in form.date.errors %}
-                            <div class="text-danger small">{{ err }}</div>
-                        {% endfor %}
-
+                        {{ form.date(class="form-control", type="date") }}
                     </div>
-
-
-                    <!-- Submit -->
-
                     {{ form.submit(class="btn btn-primary w-100") }}
-
                 </form>
-
             </div>
-
         </div>
-
     </div>
 
+    <!-- Right Column: Search/Filter Bar + Paginated Table -->
+    <div class="col-lg-8">
+        <!-- Search & Filter Card (GET updates URL query string) -->
+        <div class="card shadow-sm mb-3">
+            <div class="card-body">
+                <form method="GET" action="{{ url_for('transactions.list_transactions') }}" id="filterForm" class="row g-2 align-items-end">
+                    <div class="col-md-4">
+                        <label class="form-label small mb-1">Search</label>
+                        <input type="text" name="search" id="liveSearchInput" value="{{ filters.search }}" class="form-control form-control-sm" placeholder="Description or category...">
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label small mb-1">Category</label>
+                        <select name="category" class="form-select form-select-sm" onchange="this.form.submit()">
+                            <option value="">All Categories</option>
+                            {% for cat_name in category_names %}
+                                <option value="{{ cat_name }}" {{ 'selected' if filters.category == cat_name else '' }}>
+                                    {{ cat_name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label small mb-1">Month</label>
+                        <input
+    type="month"
+    name="month"
+    value="{{ filters.month }}"
+    class="form-control form-control-sm"
+    onchange="this.form.submit()"
+    max="{{ current_month }}"
+>
+                    </div>
+                    <div class="col-md-3 d-flex gap-1">
+                        <button type="submit" class="btn btn-dark btn-sm w-100">Filter</button>
+                        <a href="{{ url_for('transactions.list_transactions') }}" class="btn btn-outline-secondary btn-sm">Reset</a>
+                    </div>
 
-    <!-- Transaction Listing Card -->
-
-    <div class="col-md-8">
-
-        <div class="card shadow-sm">
-
-            <div class="card-header bg-white fw-bold">
-
-                All Transactions ({{ transactions|length }})
-
+                    <!-- Date Range Row -->
+                    <div class="col-md-4">
+                        <label class="form-label small mb-1">From Date</label>
+                        <input type="date" name="start_date" value="{{ filters.start_date }}" class="form-control form-control-sm">
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label small mb-1">To Date</label>
+                        <input type="date" name="end_date" value="{{ filters.end_date }}" class="form-control form-control-sm">
+                    </div>
+                </form>
             </div>
+        </div>
 
+        <!-- Paginated Transactions Table (10 rows/page) -->
+        <div class="card shadow-sm">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                <span class="fw-bold">Showing {{ transactions|length }} of {{ pagination.total }} matching transactions</span>
+                <span class="text-muted small">Page {{ pagination.page }} of {{ pagination.pages or 1 }}</span>
+            </div>
             <div class="table-responsive">
-
                 <table class="table table-hover align-middle mb-0">
-
                     <thead class="table-light">
-
                         <tr>
                             <th>Date</th>
                             <th>Category</th>
                             <th>Type</th>
                             <th>Description</th>
-                            <th>Amount (INR)</th>
-                            <th>Amount (USD)</th>
+                            <th>INR</th>
+                            <th>USD</th>
                             <th>Action</th>
                         </tr>
-
                     </thead>
-
-
                     <tbody>
-
                         {% for tx in transactions %}
-
                         <tr>
-
                             <td>{{ tx.transaction_date }}</td>
-
                             <td>{{ tx.category.name }}</td>
-
                             <td>
-
                                 <span class="badge bg-{{ 'success' if tx.transaction_type == 'Income' else 'danger' }}">
-
                                     {{ tx.transaction_type }}
-
                                 </span>
-
                             </td>
-
                             <td>{{ tx.description }}</td>
-
-
-                            <!-- Original INR Amount -->
-
-                            <td class="fw-bold">
-
-                                ₹{{ "%.2f"|format(tx.amount) }}
-
-                            </td>
-
-
-                            <!-- Converted USD Amount -->
-
-                            <td class="text-primary fw-semibold">
-
-                                ${{ "%.2f"|format(tx.amount_in_usd(rate_info.rate)) }}
-
-                            </td>
-
-
-                            <!-- Delete Action -->
-
+                            <td class="fw-bold">₹{{ "%.2f"|format(tx.amount) }}</td>
+                            <td class="text-primary">${{ "%.2f"|format(tx.amount_in_usd(rate_info.rate)) }}</td>
                             <td>
-
-                                <form method="POST"
-                                      action="{{ url_for('transactions.delete_transaction', tx_id=tx.id) }}"
-                                      class="d-inline">
-
-                                    <input type="hidden"
-                                           name="csrf_token"
-                                           value="{{ csrf_token() }}">
-
-                                    <button type="submit"
-                                            class="btn btn-outline-danger btn-sm">
-
-                                        Delete
-
-                                    </button>
-
+                                <form method="POST" action="{{ url_for('transactions.delete_transaction', tx_id=tx.id) }}" class="d-inline">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
                                 </form>
-
                             </td>
-
                         </tr>
-
-
                         {% else %}
-
                         <tr>
-
-                            <td colspan="7"
-                                class="text-center text-muted py-4">
-
-                                No transactions recorded yet.
-
-                            </td>
-
+                            <td colspan="7" class="text-center text-muted py-4">No transactions match your filters.</td>
                         </tr>
-
                         {% endfor %}
-
                     </tbody>
-
                 </table>
-
             </div>
 
+            <!-- Bootstrap Pagination Controls (Preserves active query params) -->
+            {% if pagination.pages > 1 %}
+            <div class="card-footer bg-white">
+                <nav>
+                    <ul class="pagination pagination-sm justify-content-center mb-0">
+                        <li class="page-item {{ 'disabled' if not pagination.has_prev else '' }}">
+                            <a class="page-link" href="{{ url_for('transactions.list_transactions', page=pagination.prev_num, **filters) }}">Previous</a>
+                        </li>
+
+                        {% for p in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+                            {% if p %}
+                                <li class="page-item {{ 'active' if p == pagination.page else '' }}">
+                                    <a class="page-link" href="{{ url_for('transactions.list_transactions', page=p, **filters) }}">{{ p }}</a>
+                                </li>
+                            {% else %}
+                                <li class="page-item disabled"><span class="page-link">...</span></li>
+                            {% endif %}
+                        {% endfor %}
+
+                        <li class="page-item {{ 'disabled' if not pagination.has_next else '' }}">
+                            <a class="page-link" href="{{ url_for('transactions.list_transactions', page=pagination.next_num, **filters) }}">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+            {% endif %}
         </div>
-
     </div>
-
 </div>
 
+<!-- Live URL Search Bar Debounce Script -->
+<script>
+    let searchTimer;
+    const searchInput = document.getElementById("liveSearchInput");
+    const filterForm = document.getElementById("filterForm");
+
+    if (searchInput && filterForm) {
+        // Keep cursor at end of input after page reload
+        if (searchInput.value) {
+            searchInput.focus();
+            searchInput.setSelectionRange(searchInput.value.length, searchInput.value.length);
+        }
+
+        searchInput.addEventListener("input", () => {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => {
+                filterForm.submit();
+            }, 500); // Waits 500ms after typing stops and updates URL automatically
+        });
+    }
+</script>
 {% endblock %}
