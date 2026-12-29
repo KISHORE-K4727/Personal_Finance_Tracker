@@ -72,10 +72,12 @@ class BudgetDB(db.Model):
     __tablename__ = "budgets"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
-    category_id = Column(Integer, ForeignKey("categories.id", ondelete="CASCADE"), nullable=False)
+    category_id = Column(Integer, ForeignKey("categories.id", ondelete="CASCADE"), nullable=True)
     year = Column(Integer, nullable=False)
     month = Column(Integer, nullable=False)
     limit_amount = Column(Float, nullable=False)
+
+   
 
     # Ensures only ONE budget limit per category per month
     __table_args__ = (

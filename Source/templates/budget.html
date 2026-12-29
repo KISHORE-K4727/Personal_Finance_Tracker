@@ -1,29 +1,633 @@
-{% extends "base.html" %}
 
-{% block title %}Monthly Budgets{% endblock %}
+{% extends "base.html" %}
+{% block title %}Budgets{% endblock %}
 
 {% block content %}
-<h2>Monthly Budgets</h2>
-<table>
-    <thead>
-        <tr>
-            <th>Category</th>
-            <th>Year-Month</th>
-            <th>Monthly Limit (₹)</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for b in budgets %}
-        <tr>
-            <td>{{ b.category.name }}</td>
-            <td>{{ b.year }}-{{ "%02d"|format(b.month) }}</td>
-            <td>₹{{ "%.2f"|format(b.limit_amount) }}</td>
-        </tr>
-        {% else %}
-        <tr>
-            <td colspan="3">No budgets configured yet.</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+
+<!-- SECTION 1: OVERALL MONTHLY / YEARLY BUDGET -->
+<div class="card shadow-sm mb-4">
+
+    <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+        <span class="fw-bold">Overall Monthly / Yearly Budget</span>
+
+        <button class="btn btn-primary btn-sm"
+                data-bs-toggle="modal"
+                data-bs-target="#addTotalBudgetModal">
+            + Add Total Budget
+        </button>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+
+            <thead class="table-light">
+                <tr>
+                    <th>Scope</th>
+                    <th>Period</th>
+                    <th>Spent / Limit (₹)</th>
+                    <th style="width: 25%;">Progress</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for b in overall_budgets %}
+                <tr>
+
+                    <td>
+                        <span class="badge bg-secondary">
+                            {{ b.period_type }}
+                        </span>
+                    </td>
+
+                    <td class="fw-bold">{{ b.period_label }}</td>
+
+                    <td>
+                        ₹{{ "%.2f"|format(b.spent) }}
+                        /
+                        ₹{{ "%.2f"|format(b.limit) }}
+                    </td>
+
+                    <!-- Progress Bar -->
+                    <td style="min-width: 200px;">
+                        <div class="d-flex align-items-center gap-2">
+
+                            <div class="progress flex-grow-1"
+                                 style="height: 18px; min-width: 100px; border-radius: 10px; background-color: #e9ecef;">
+
+                                <div class="progress-bar progress-bar-striped
+                                    bg-{{ 'danger' if b.is_over else ('warning' if b.raw_percent >= 80 else 'success') }}"
+                                     role="progressbar"
+                                     data-progress="{{ b.percent }}">
+                                </div>
+
+                            </div>
+
+                            <span class="small fw-semibold text-nowrap">
+                                {{ "%.1f"|format(b.raw_percent) }}%
+                            </span>
+
+                        </div>
+                    </td>
+
+                    <!-- Status -->
+                    <td>
+                        {% if b.is_over %}
+                            <span class="badge bg-danger">
+                                Over by ₹{{ "%.2f"|format(b.spent - b.limit) }}
+                            </span>
+                        {% else %}
+                            <span class="badge bg-success">
+                                ₹{{ "%.2f"|format(b.remaining) }} left
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <!-- Actions -->
+                    <td class="text-nowrap">
+
+                        <button class="btn btn-outline-primary btn-sm"
+                                data-bs-toggle="modal"
+                                data-bs-target="#editBudgetModal{{ b.id }}">
+                            Edit
+                        </button>
+
+                        <form method="POST"
+                              action="{{ url_for('budget.delete_budget', budget_id=b.id) }}"
+                              class="d-inline">
+
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="{{ csrf_token() }}">
+
+                            <button type="submit"
+                                    class="btn btn-outline-danger btn-sm">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-3">
+                        No overall monthly or yearly budget set yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+
+<!-- SECTION 2: CATEGORY-WISE MONTHLY BUDGET -->
+<div class="card shadow-sm">
+
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+
+        <span class="fw-bold">Category-wise Monthly Budget</span>
+
+        <button class="btn btn-light btn-sm fw-bold"
+                data-bs-toggle="modal"
+                data-bs-target="#addCategoryBudgetModal">
+            + Add Category Budget
+        </button>
+
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+
+            <thead class="table-light">
+                <tr>
+                    <th>Category</th>
+                    <th>Month</th>
+                    <th>Spent / Limit (₹)</th>
+                    <th style="width: 25%;">Progress</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for b in category_budgets %}
+                <tr>
+
+                    <td class="fw-bold">{{ b.category_name }}</td>
+
+                    <td>{{ b.period_label }}</td>
+
+                    <td>
+                        ₹{{ "%.2f"|format(b.spent) }}
+                        /
+                        ₹{{ "%.2f"|format(b.limit) }}
+                    </td>
+
+                    <!-- Progress Bar -->
+                    <td style="min-width: 200px;">
+                        <div class="d-flex align-items-center gap-2">
+
+                            <div class="progress flex-grow-1"
+                                 style="height: 18px; min-width: 100px; border-radius: 10px; background-color: #e9ecef;">
+
+                                <div class="progress-bar progress-bar-striped
+                                    bg-{{ 'danger' if b.is_over else ('warning' if b.raw_percent >= 80 else 'success') }}"
+                                     role="progressbar"
+                                     data-progress="{{ b.percent }}">
+                                </div>
+
+                            </div>
+
+                            <span class="small fw-semibold text-nowrap">
+                                {{ "%.1f"|format(b.raw_percent) }}%
+                            </span>
+
+                        </div>
+                    </td>
+
+                    <!-- Status -->
+                    <td>
+                        {% if b.is_over %}
+                            <span class="badge bg-danger">
+                                Over by ₹{{ "%.2f"|format(b.spent - b.limit) }}
+                            </span>
+                        {% else %}
+                            <span class="badge bg-success">
+                                ₹{{ "%.2f"|format(b.remaining) }} left
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <!-- Actions -->
+                    <td class="text-nowrap">
+
+                        <button class="btn btn-outline-primary btn-sm"
+                                data-bs-toggle="modal"
+                                data-bs-target="#editBudgetModal{{ b.id }}">
+                            Edit
+                        </button>
+
+                        <form method="POST"
+                              action="{{ url_for('budget.delete_budget', budget_id=b.id) }}"
+                              class="d-inline">
+
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="{{ csrf_token() }}">
+
+                            <button type="submit"
+                                    class="btn btn-outline-danger btn-sm">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-3">
+                        No category-wise budgets set yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+
+<!-- EDIT MODALS: OVERALL BUDGETS -->
+{% for b in overall_budgets %}
+
+<div class="modal fade"
+     id="editBudgetModal{{ b.id }}"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-sm">
+
+        <form method="POST"
+              action="{{ url_for('budget.edit_budget', budget_id=b.id) }}"
+              class="modal-content">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="modal-header">
+                <h6 class="modal-title">
+                    Edit {{ b.period_label }} Limit
+                </h6>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+            </div>
+
+            <div class="modal-body">
+
+                <label class="form-label">New Limit (₹)</label>
+
+                <input type="number"
+                       step="0.01"
+                       min="1"
+                       name="limit_amount"
+                       value="{{ b.limit }}"
+                       class="form-control"
+                       required>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="submit"
+                        class="btn btn-primary btn-sm w-100">
+                    Save Changes
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endfor %}
+
+
+<!-- EDIT MODALS: CATEGORY BUDGETS -->
+{% for b in category_budgets %}
+
+<div class="modal fade"
+     id="editBudgetModal{{ b.id }}"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-sm">
+
+        <form method="POST"
+              action="{{ url_for('budget.edit_budget', budget_id=b.id) }}"
+              class="modal-content">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="modal-header">
+
+                <h6 class="modal-title">
+                    Edit {{ b.category_name }} ({{ b.period_label }})
+                </h6>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <label class="form-label">New Limit (₹)</label>
+
+                <input type="number"
+                       step="0.01"
+                       min="1"
+                       name="limit_amount"
+                       value="{{ b.limit }}"
+                       class="form-control"
+                       required>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="submit"
+                        class="btn btn-primary btn-sm w-100">
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+{% endfor %}
+
+
+<!-- MODAL 1: ADD TOTAL BUDGET -->
+<div class="modal fade"
+     id="addTotalBudgetModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog">
+
+        <form method="POST"
+              action="{{ url_for('budget.add_total_budget') }}"
+              class="modal-content">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">Add Overall Budget</h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+
+                    <label class="form-label">Budget Type</label>
+
+                    <select name="period_type"
+                            id="totalPeriodType"
+                            class="form-select"
+                            onchange="toggleMonthField()">
+
+                        <option value="monthly">
+                            Monthly Overall Budget
+                        </option>
+
+                        <option value="yearly">
+                            Yearly Overall Budget
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="row g-2 mb-3">
+
+                    <div class="col-6">
+
+                        <label class="form-label">Year</label>
+
+                        <input type="number"
+                               name="year"
+                               value="{{ default_year }}"
+                               min="2000"
+                               max="2100"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+                    <div class="col-6" id="totalMonthWrapper">
+
+                        <label class="form-label">Month (1-12)</label>
+
+                        <input type="number"
+                               name="month"
+                               value="{{ default_month }}"
+                               min="1"
+                               max="12"
+                               class="form-control">
+
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Total Limit Amount (₹)
+                    </label>
+
+                    <input type="number"
+                           step="0.01"
+                           min="1"
+                           name="limit_amount"
+                           placeholder="e.g. 50000"
+                           class="form-control"
+                           required>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="submit"
+                        class="btn btn-primary w-100">
+                    Save Overall Budget
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+
+<!-- MODAL 2: ADD CATEGORY BUDGET -->
+<div class="modal fade"
+     id="addCategoryBudgetModal"
+     tabindex="-1"
+     aria-hidden="true">
+
+    <div class="modal-dialog">
+
+        <form method="POST"
+              action="{{ url_for('budget.add_category_budget') }}"
+              class="modal-content">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Add Category-wise Monthly Budget
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Expense Category
+                    </label>
+
+                    <select name="category_id"
+                            class="form-select"
+                            required>
+
+                        {% for cat in categories %}
+                            <option value="{{ cat.id }}">
+                                {{ cat.name }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="row g-2 mb-3">
+
+                    <div class="col-6">
+
+                        <label class="form-label">Year</label>
+
+                        <input type="number"
+                               name="year"
+                               value="{{ default_year }}"
+                               min="2000"
+                               max="2100"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <label class="form-label">Month (1-12)</label>
+
+                        <input type="number"
+                               name="month"
+                               value="{{ default_month }}"
+                               min="1"
+                               max="12"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Monthly Limit Amount (₹)
+                    </label>
+
+                    <input type="number"
+                           step="0.01"
+                           min="1"
+                           name="limit_amount"
+                           placeholder="e.g. 5000"
+                           class="form-control"
+                           required>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="submit"
+                        class="btn btn-primary w-100">
+                    Save Category Budget
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+    // Show or hide month field for overall budget
+    function toggleMonthField() {
+
+        const type = document.getElementById("totalPeriodType").value;
+
+        document.getElementById("totalMonthWrapper").style.display =
+            type === "yearly" ? "none" : "block";
+
+    }
+
+
+    // Set progress bar widths
+    document.addEventListener("DOMContentLoaded", () => {
+
+        document.querySelectorAll("[data-progress]").forEach(bar => {
+
+            const percentage = Math.min(
+                100,
+                Math.max(0, parseFloat(bar.dataset.progress) || 0)
+            );
+
+            bar.style.width = percentage + "%";
+
+        });
+
+        toggleMonthField();
+
+    });
+
+</script>
+
 {% endblock %}

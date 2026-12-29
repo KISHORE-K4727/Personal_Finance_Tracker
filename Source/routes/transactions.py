@@ -19,11 +19,11 @@ def list_transactions():
         (cat.id, f"{cat.name} ({cat.category_type})") for cat in categories
     ]
 
-    if not form.date.data:
-        form.date.data = date.today()
+    
 
     # Handle Add-Transaction Form Submission (POST)
     if form.validate_on_submit():
+
         selected_cat = db.session.get(CategoryDB, form.category_id.data)
         if selected_cat.category_type != form.transaction_type.data:
             flash(
@@ -39,11 +39,12 @@ def list_transactions():
                 description=form.description.data.strip() if form.description.data else "",
                 transaction_date=form.date.data
             )
+            
             db.session.add(new_tx)
             db.session.commit()
             flash("Transaction saved successfully!", "success")
             return redirect(url_for("transactions.list_transactions"))
-
+    
     # --- DAY 17: DYNAMIC QUERY STRING FILTERS & PAGINATION ---
     search_q = request.args.get("search", "").strip()
     selected_category = request.args.get("category", "").strip()

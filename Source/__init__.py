@@ -1,6 +1,8 @@
+import os
 from flask import Flask, redirect, url_for, jsonify, request
 from Source.config import config_by_name
 from Source.extensions import db, login_manager, csrf
+from Source.scheduler import start_scheduler
 
 def create_app(config_name="dev"):
     app = Flask(__name__)
@@ -17,6 +19,7 @@ def create_app(config_name="dev"):
     from Source.routes.api import api_bp
     from Source.routes.dashboard import dashboard_bp
     from Source.routes.files import files_bp
+    from Source.routes.health import health_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(transactions_bp)
@@ -24,13 +27,17 @@ def create_app(config_name="dev"):
     app.register_blueprint(api_bp)
     app.register_blueprint(dashboard_bp)
     app.register_blueprint(files_bp)
-    
+    app.register_blueprint(health_bp)
+
         # Exempt JSON REST API from HTML form CSRF checks
     csrf.exempt(api_bp)
+    csrf.exempt(health_bp)
       # Creates the new 'users' table in MySQL if it doesn't exist yet
     with app.app_context():
      from Source import db_models  
      db.create_all()
+    if not app.testing and (not app.debug or os.environ.get("WERKZEUG_RUN_MAIN") == "true"):
+      start_scheduler(app)
 
     # Global Error Handlers
     @app.errorhandler(400)
