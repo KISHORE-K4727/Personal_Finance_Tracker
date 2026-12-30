@@ -5,6 +5,8 @@ from sqlalchemy import func
 from Source.extensions import db
 from Source.db_models import CategoryDB, TransactionDB
 from Source.currency_service import get_inr_to_usd_rate
+from flask_login import login_required, current_user
+
 
 dashboard_bp = Blueprint("dashboard", __name__, url_prefix="/dashboard")
 
@@ -35,7 +37,7 @@ def view_dashboard():
             func.sum(TransactionDB.amount).label("total")
         )
         .join(TransactionDB, CategoryDB.id == TransactionDB.category_id)
-        .filter(TransactionDB.transaction_type == "Expense")
+        .filter(TransactionDB.user_id == current_user.id,TransactionDB.transaction_type == "Expense")
         .group_by(CategoryDB.id, CategoryDB.name)
         .order_by(func.sum(TransactionDB.amount).desc())
         .all()
@@ -56,6 +58,7 @@ def view_dashboard():
         monthly_total = (
             db.session.query(func.coalesce(func.sum(TransactionDB.amount), 0.0))
             .filter(
+                TransactionDB.user_id == current_user.id,
                 TransactionDB.transaction_type == "Expense",
                 TransactionDB.transaction_date >= start_date,
                 TransactionDB.transaction_date < end_date,

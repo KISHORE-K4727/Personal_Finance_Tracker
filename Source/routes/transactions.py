@@ -1,6 +1,6 @@
 from datetime import date
 from flask import Blueprint, render_template, redirect, url_for, flash, request
-from flask_login import login_required
+from flask_login import login_required, current_user
 from Source.extensions import db
 from Source.db_models import CategoryDB, TransactionDB
 from Source.forms import TransactionForm
@@ -33,6 +33,7 @@ def list_transactions():
             )
         else:
             new_tx = TransactionDB(
+                user_id=current_user.id,
                 amount=float(form.amount.data),
                 category_id=form.category_id.data,
                 transaction_type=form.transaction_type.data,
@@ -53,7 +54,8 @@ def list_transactions():
     end_date_str = request.args.get("end_date", "").strip()       # e.g. "2026-12-31"
     page = request.args.get("page", 1, type=int)
 
-    query = TransactionDB.query.join(CategoryDB)
+    query = TransactionDB.query.join(CategoryDB).filter(TransactionDB.user_id == current_user.id)
+
 
     # 1. Search bar filter (matches description or category name)
     if search_q:
@@ -138,7 +140,7 @@ def list_transactions():
 @transactions_bp.route("/delete/<int:tx_id>", methods=["POST"])
 @login_required
 def delete_transaction(tx_id):
-    tx = db.session.get(TransactionDB, tx_id)
+    tx = TransactionDB.query.filter_by(id=tx_id, user_id=current_user.id).first()
     if tx:
         db.session.delete(tx)
         db.session.commit()

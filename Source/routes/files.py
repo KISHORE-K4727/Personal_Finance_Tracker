@@ -4,7 +4,7 @@ import os
 from datetime import date, datetime
 from pathlib import Path
 from flask import Blueprint, render_template, request, redirect, url_for, flash, send_file, session
-from flask_login import login_required
+from flask_login import login_required, current_user
 from werkzeug.utils import secure_filename
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfgen import canvas
@@ -126,6 +126,7 @@ def confirm_import():
             continue  # Skip type mismatch
 
         db.session.add(TransactionDB(
+             user_id=current_user.id,
             amount=item["amount"],
             category_id=cat_obj.id,
             transaction_type=item["transaction_type"],
@@ -146,7 +147,7 @@ def _get_filtered_transactions():
     start_date = request.args.get("start_date", "").strip()
     end_date = request.args.get("end_date", "").strip()
 
-    query = TransactionDB.query.order_by(TransactionDB.transaction_date.desc())
+    query = TransactionDB.query.filter_by(user_id=current_user.id).order_by(TransactionDB.transaction_date.desc())
 
     if tx_type in ("Income", "Expense"):
         query = query.filter(TransactionDB.transaction_type == tx_type)

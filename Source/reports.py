@@ -3,7 +3,7 @@ from sqlalchemy import func
 from Source.db_models import TransactionDB, CategoryDB
 
 
-def category_summary(session, year, month):
+def category_summary(session,user_id, year, month):
 
     # Calculate the first day of the selected month
     start_date = date(year, month, 1)
@@ -23,6 +23,7 @@ def category_summary(session, year, month):
         )
         .join(CategoryDB)
         .filter(
+            TransactionDB.user_id == user_id,
             TransactionDB.transaction_type == "Expense",
             TransactionDB.transaction_date >= start_date,
             TransactionDB.transaction_date < end_date

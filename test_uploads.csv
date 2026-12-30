@@ -1,0 +1,3 @@
+amount,category,description,transaction_type,transaction_date
+500,Food,Lunch,Expense,2026-12-30
+2000,Salary,Monthly salary,Income,2026-12-30
